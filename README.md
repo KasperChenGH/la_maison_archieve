@@ -1,36 +1,114 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# La Maison Archive
+
+Luxury 代購 (personal shopping) website for women aged 25–40 in Taiwan. Curated goods sourced directly from Paris, Tokyo, and Seoul — Dior, Celine, Miu Miu, La Mer, and more.
+
+---
+
+## Tech Stack
+
+| Tool | Version |
+|---|---|
+| Next.js (App Router) | 16.2.6 |
+| React | 19.2.4 |
+| TypeScript | 5.x |
+| Tailwind CSS | v4 |
+| Fonts | Cormorant Garamond (display) + Jost (body) |
+| Deployment | Vercel |
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+src/
+  app/
+    layout.tsx                 → Root layout — Navbar + Footer (single source)
+    page.tsx                   → Home page
+    globals.css                → Font imports, CSS variables, base styles
+    not-found.tsx              → Custom 404 page
+    icon.png                   → Auto-detected favicon
+    about/page.tsx             → Brand story
+    best-sellers/page.tsx      → Best Sellers grid
+    bags/page.tsx              → Bags category grid
+    beauty/page.tsx            → Skincare & beauty grid
+    fashion/page.tsx           → Fashion grid
+    japan/page.tsx             → Japan Edit grid
+    product/[id]/page.tsx      → Dynamic product detail
+    line/page.tsx              → LINE 客服 inquiry page
+    how-it-works/page.tsx      → Purchasing process
+    payment/page.tsx           → Payment methods
+    shipping/page.tsx          → Shipping info
+    returns/page.tsx           → Returns policy
+    authenticity/page.tsx      → Authenticity guarantee
+    contact/page.tsx           → Contact info
+    privacy/page.tsx           → Privacy policy
 
-To learn more about Next.js, take a look at the following resources:
+  components/
+    Navbar.tsx                 → Announcement bar + 3-zone wordmark nav + mobile menu
+    Footer.tsx                 → 2-column brand/contact + policy row + copyright
+    HeroBanner.tsx             → Auto-rotating 3-slide hero (warm cream palette)
+    ProductGrid.tsx            → Reusable grid: title, subtitle, products[], viewAll link
+    ProductCard.tsx            → Card: brand, name, price, badge
+    CategoryShowcase.tsx       → 3-card visual category grid
+    LineCtaBanner.tsx          → LINE inquiry CTA strip
+    BrandPhilosophy.tsx        → Stats block: 100% 正品 / 48H / 500+ (available, unused)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+  data/
+    products.ts                → Static product arrays:
+                                 bestSellers (8), japanEdit (4),
+                                 bags (8), beauty (8), fashion (4),
+                                 allProducts (combined lookup)
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Home Page Composition
 
-## Deploy on Vercel
+```
+HeroBanner
+ProductGrid — Best Sellers / 本季熱銷
+CategoryShowcase
+ProductGrid — Japan Edit / 日本精選
+LineCtaBanner
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Navigation
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Label | Route |
+|---|---|
+| 熱銷 | /best-sellers |
+| 精品包款 | /bags |
+| 服飾 | /fashion |
+| 美妝保養 | /beauty |
+| 日本選品 | /japan |
+| 關於我們 | /about |
+| LINE 客服 | /line |
+
+---
+
+## Brand & Design
+
+- **Palette:** `#1a1a1a` near-black + `#c9a96e` warm gold + `#fafaf8` cream — Chanel/Hermès formula
+- **Typography:** Cormorant Garamond (serif display) + Jost (sans body)
+- **Voice:** Refined, warm, trustworthy — editorial luxury, not discount retail
+- **Customer channel:** LINE (primary — not email, not live chat)
+
+---
+
+## Scripts
+
+```bash
+npm run dev      # Development server (Turbopack)
+npm run build    # Production build
+npm run start    # Start production server
+npm run lint     # ESLint
+```

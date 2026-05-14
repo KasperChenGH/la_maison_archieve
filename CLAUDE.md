@@ -67,21 +67,25 @@ src/
     privacy/page.tsx              → Privacy policy
 
   components/                     → Presentational layer
-    Navbar.tsx                    → Sticky header: announcement bar, logo, nav, LINE CTA, hamburger
-    Footer.tsx                    → Compact single-row: brand left, links center, social right
-    HeroBanner.tsx                → Full-width hero with headline + CTA
+    Navbar.tsx                    → Non-sticky header: announcement bar, text wordmark, 3-zone grid nav, gold underline hover, mobile hamburger
+    Footer.tsx                    → 2-column (brand + contact) + flat policy link row + copyright bar
+    HeroBanner.tsx                → Auto-rotating 3-slide hero, warm cream palette, slide dots (use client)
     ProductGrid.tsx               → Reusable grid: title, subtitle, products[], viewAll link
     ProductCard.tsx               → Card: image placeholder, brand, name, price, badge
     CategoryShowcase.tsx          → 3-card visual category grid
-    BrandPhilosophy.tsx           → Dark section: quote + 3 stats (100% 正品 / 48H / 500+)
-    LineCtaBanner.tsx             → Dark warm strip: LINE inquiry CTA between Japan Edit and BrandPhilosophy
+    BrandPhilosophy.tsx           → Dark stats block: 100% 正品 / 48H / 500+ (built, not currently used in any page)
+    LineCtaBanner.tsx             → Dark warm strip: LINE inquiry CTA
+
+  app/
+    not-found.tsx                 → Custom 404: logo + Chinese copy + back to home
+    icon.png                      → Favicon (auto-detected by Next.js)
 
   data/
     products.ts                   → Static product data arrays:
                                     bestSellers (8 products)
                                     japanEdit (4 products)
                                     bags (8 products)
-                                    beauty (6 products)
+                                    beauty (8 products)
                                     fashion (4 products)
                                     allProducts (combined, for product/[id] lookup)
 ```
@@ -93,18 +97,18 @@ HeroBanner
   → CategoryShowcase
   → ProductGrid (Japan Edit / 日本精選)
   → LineCtaBanner
-  → BrandPhilosophy
 ```
 
 ### Navigation Structure
 | Label | Route | Purpose |
 |---|---|---|
-| 新品上架 | /best-sellers | Latest / best sellers |
+| 熱銷 | /best-sellers | Best sellers / hot items |
 | 精品包款 | /bags | Bags category |
-| 時裝精選 | /fashion | Fashion/clothing |
+| 服飾 | /fashion | Fashion/clothing |
 | 美妝保養 | /beauty | Skincare & beauty |
-| 日本嚴選 | /japan | Japan trending edit |
-| LINE 客服 | /line | LINE inquiry page |
+| 日本選品 | /japan | Japan trending edit |
+| 關於我們 | /about | Brand story |
+| LINE 客服 | /line | LINE inquiry page (header button only) |
 
 ---
 
