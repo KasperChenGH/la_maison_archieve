@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "WebFetch(domain:www.aaronkr.co)",
+      "Skill(update-config)",
+      "PowerShell(Get-ChildItem *)",
+      "PowerShell(Get-Command *)",
+      "PowerShell(netstat *)",
+      "WebSearch"
+    ]
+  }
+}
