@@ -52,7 +52,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right — Actions */}
-          <div className="flex items-center justify-end gap-4 lg:gap-5">
+          <div className="flex items-center justify-end gap-3 lg:gap-4">
             <button className="hidden lg:block text-[#3a3a3a] hover:text-[#c9a96e] transition-colors" aria-label="Search">
               <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
                 <circle cx="11" cy="11" r="7" /><path d="m21 21-4.35-4.35" />
@@ -73,6 +73,12 @@ export default function Navbar() {
               className="hidden lg:flex items-center border border-[#c9a96e] text-[#c9a96e] text-[11px] tracking-[0.15em] px-4 py-2 font-body font-light hover:bg-[#c9a96e] hover:text-[#1a1a1a] transition-all duration-200"
             >
               LINE 客服
+            </Link>
+            <Link
+              href="/login"
+              className="hidden lg:flex items-center border border-[#1a1a1a] text-[#1a1a1a] text-[11px] tracking-[0.15em] px-4 py-2 font-body font-light hover:bg-[#1a1a1a] hover:text-[#fafaf8] transition-all duration-200"
+            >
+              登入 / 註冊
             </Link>
             <button
               className="lg:hidden text-[#1a1a1a]"
@@ -108,13 +114,22 @@ export default function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <Link
-              href="/line"
-              onClick={() => setMenuOpen(false)}
-              className="mt-4 inline-flex items-center border border-[#c9a96e] text-[#c9a96e] text-xs tracking-[0.15em] px-5 py-2.5 font-body font-light w-fit hover:bg-[#c9a96e] hover:text-[#1a1a1a] transition-all duration-200"
-            >
-              LINE 客服諮詢
-            </Link>
+            <div className="mt-4 flex gap-3">
+              <Link
+                href="/line"
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex items-center border border-[#c9a96e] text-[#c9a96e] text-xs tracking-[0.15em] px-5 py-2.5 font-body font-light hover:bg-[#c9a96e] hover:text-[#1a1a1a] transition-all duration-200"
+              >
+                LINE 客服
+              </Link>
+              <Link
+                href="/login"
+                onClick={() => setMenuOpen(false)}
+                className="inline-flex items-center border border-[#1a1a1a] text-[#1a1a1a] text-xs tracking-[0.15em] px-5 py-2.5 font-body font-light hover:bg-[#1a1a1a] hover:text-[#fafaf8] transition-all duration-200"
+              >
+                登入 / 註冊
+              </Link>
+            </div>
           </nav>
         </div>
       )}

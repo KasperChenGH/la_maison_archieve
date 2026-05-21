@@ -30,6 +30,7 @@ export const bags: Product[] = [
 ];
 
 export const beauty: Product[] = [
+  { id: "elegance-1", name: "エレガンス ラ プードル オートニュアンス リクスィーズ〈フェイスパウダー〉", brand: "Elegance", price: 3200, badge: "新品", category: "beauty", imageUrl: "https://cloudflare.lipscosme.com/product/189c6fa50d99d5bc8ec6c89c-1557548317.png" },
   { id: "lamer-1", name: "La Mer Crème de la Mer 60ml", brand: "La Mer", price: 8900, originalPrice: 9800, badge: "特價", category: "beauty" },
   { id: "cle-de-peau-1", name: "Clé de Peau The Serum 75ml", brand: "Clé de Peau", price: 14200, badge: "熱銷", category: "beauty" },
   { id: "sisley-1", name: "Sisley Black Rose Cream Mask", brand: "Sisley", price: 5600, category: "beauty" },
